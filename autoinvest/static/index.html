@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="autoinvest-assets" content="__ASSET_VERSION__"><title>PortfolioTrace · 长期资产研究</title><link rel="stylesheet" href="/static/style.css?v=__ASSET_VERSION__"></head>
+<body>
+<header><div class="brand"><span class="mark">P</span><div><strong>PortfolioTrace</strong><small>长期资产研究</small></div></div><div class="actions"><span class="local">本地账户 · 研究模式</span><button id="refresh">采集最新数据</button><button id="export" class="primary">导出 Excel</button></div></header>
+<main>
+<div class="intro"><div><p class="eyebrow">长期配置，从可核对的数据开始</p><h1>你的投资研究工作台</h1><p id="asof" class="muted">正在读取本地数据…</p></div><span class="pill" title="只提供行情、研究和投资计划；不会连接券商账户或发送交易指令。">仅研究 · 不自动下单</span></div>
+<div id="service-warning" role="alert" hidden><strong id="service-warning-text"></strong><button id="reload-page">重新加载页面</button></div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="account-actions"><button id="edit-account" class="primary">更新账户 / 记录资产快照</button><button id="edit-plan">行情口径</button><button id="edit-quote">手动录入行情 / 申购额度</button><button id="account-history-open">账户快照记录</button><button id="edit-policy">修改配置 & 跟踪标的</button></div>
+<section class="metrics" aria-label="账户摘要"><article><p>已核对的历史总资产</p><strong id="total">—</strong><small id="baseline">—</small></article><article><p>可投入现金</p><strong id="spendable-cash">—</strong><small id="plan-caption">等待账户数据</small></article><article><p>股票 / 债券 / 现金目标</p><strong id="targets">—</strong><div class="allocation"><span style="width:55%"></span><span style="width:20%"></span><span style="width:25%"></span></div></article></section>
+<nav id="tabs" aria-label="工作表导航"></nav>
+<section id="plan-panel" class="panel" hidden><h2>本月投资计划</h2><p id="plan-summary" class="muted"></p><div class="account-actions"><button id="plan-account-inline">更新账户现金</button><button id="plan-edit-inline">行情口径</button><button id="plan-target-inline">修改类别内目标</button><button id="plan-quote-inline">录入同期行情或申购额度</button></div></section>
+<section id="asset-panel" class="panel" hidden><div class="section-head"><div><h2>资产与投资盈亏</h2><p class="muted">仅使用已确认账户快照；累计投入包含起始资产，净入金按实际记录。</p></div><button id="account-history-inline">账户快照记录</button></div><div id="profit-metrics" class="profit-metrics"></div><div class="history-charts"><div><h3>资产与累计投入</h3><div id="asset-chart"></div></div><div><h3>累计投资盈亏</h3><div id="profit-chart"></div></div></div><p id="history-note" class="muted"></p></section>
+<section id="chart-panel" class="panel" hidden><div class="section-head"><div><h2>标的历史走势</h2><p class="muted">所有跟踪标的；价格/NAV指数以各自首个有效值为100。</p></div><div class="chart-selectors"><label>基金 <select id="chart-code"></select></label><label>指标 <select id="chart-metric"><option value="premium">同日 NAV 溢价</option><option value="price_index">价格走势（基期100）</option><option value="nav_index">净值走势（基期100）</option><option value="close">收盘价</option><option value="nav">单位净值</option></select></label></div></div><div id="chart"></div><p id="chart-note" class="muted"></p></section>
+<section class="panel"><div class="section-head"><div><h2 id="section-title">最新行情</h2><p id="section-note" class="muted"></p></div><label class="search">筛选 <input id="filter" placeholder="输入代码、名称或类别" aria-label="筛选表格"></label></div><div id="section-content"><div class="report-table-area"><div class="table-wrap" id="table"></div><p id="row-count" class="muted count"></p></div><aside id="allocation-overview" class="allocation-overview" hidden><h3>配置对比</h3><p id="allocation-overview-note" class="muted"></p><div class="allocation-donuts"><figure><figcaption>当前配置</figcaption><div id="actual-allocation-chart"></div></figure><figure><figcaption>目标配置</figcaption><div id="target-allocation-chart"></div></figure></div><div id="allocation-legend"></div></aside></div></section>
+<div class="bottom-grid"><section class="panel"><h2>参考汇率</h2><p class="muted">欧洲央行交叉参考汇率；不作为成交价或基金估值汇率</p><div id="fx" class="fx-grid"></div><p id="index-note" class="muted"></p></section><section class="panel"><h2>采集状态</h2><p id="collection-info" class="muted">正在读取采集频率…</p><div id="runs"></div><p class="muted">后台运行时按上海时间定时采集。休市或来源失败时保留原日期，不把旧数据标为今天。</p></section></div>
+<footer><span id="version-label">PortfolioTrace __APP_VERSION__</span> · <span id="limitations"></span></footer>
+</main><dialog id="editor"><form id="editor-form"><div class="section-head"><h2 id="editor-title"></h2><button id="editor-close" type="button">取消</button></div><p id="editor-info" class="muted"></p><div id="editor-body"></div><div class="editor-footer"><label><input id="editor-confirm" type="checkbox" required> 我已核对以上修改，确认保存</label><button class="primary" type="submit" id="editor-save">确认保存</button></div><p id="editor-error" role="alert"></p></form></dialog>
+<dialog id="account-history" aria-labelledby="account-history-title">
+  <form id="account-history-form">
+    <div class="section-head"><h2 id="account-history-title">账户快照记录</h2><button id="account-history-close" type="button">关闭</button></div>
+    <p class="muted">选择要撤销的快照。撤销旧快照会一并撤销之后的快照，确保净入金继续对应原记录期间。</p>
+    <div id="account-history-list"></div>
+    <div class="editor-footer" id="account-undo-footer" hidden>
+      <p id="account-undo-summary" role="status"></p>
+      <button class="primary" id="account-undo-submit" type="submit">确认撤销</button>
+    </div>
+    <p class="error" id="account-history-error" role="alert"></p>
+  </form>
+</dialog>
+<script src="/static/app.js?v=__ASSET_VERSION__"></script><script src="/static/editor.js?v=__ASSET_VERSION__"></script></body></html>

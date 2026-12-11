@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfoliotrace"
+version = "0.5.2"
+description = "Local investment decision support with automatically recorded data provenance"
+requires-python = ">=3.9"
+dependencies = ["fastapi>=0.115,<0.129", "uvicorn>=0.32,<0.40", "httpx>=0.27,<0.29", "pandas>=2.2,<2.4", "openpyxl>=3.1,<3.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+autoinvest = "autoinvest.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["autoinvest*"]
+
+[tool.setuptools.package-data]
+autoinvest = ["static/*", "*.mjs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

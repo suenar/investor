@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "base_currency": "CNY",
+  "timezone": "Asia/Shanghai",
+  "initial_record": {"date": "2025-01-01", "total_cny": "10000.00"},
+  "asset_targets": {"equity": 0.50, "bonds": 0.20, "cash": 0.30},
+  "bond_range": [0.15, 0.25],
+  "regions": {"美国股票": 0.20, "日本股票": 0.05, "英国股票": 0.04, "德国股票": 0.04, "法国股票": 0.04, "其他海外": 0.03, "中国股票": 0.10},
+  "us_split": {"sp-500": 0.60, "nasdaq-100": 0.40},
+  "execution": {"enabled": false, "premium_filter_enabled": true, "legacy_excel_premium_cap": 0.08},
+  "collection": {
+    "history_start": "2025-01-01",
+    "codes": ["159361", "159561", "511010", "511160", "513080", "513300", "513650", "513800", "539003"],
+    "daily_times": ["08:30", "16:10", "21:40", "23:40"],
+    "scheduler_enabled": true,
+    "market_poll_seconds": 3600,
+    "request_interval_seconds": 0.6,
+    "timeout_seconds": 15,
+    "retry_count": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "513650": {"name":"南方标普500ETF（QDII）","kind":"etf","index":"sp-500","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=513650"},
+  "513300": {"name":"华夏纳斯达克100ETF（QDII）","kind":"etf","index":"nasdaq-100","exchange":"SSE","currency":"CNY","reference_url":"https://www.chinaamc.com.cn/fund/513300/"},
+  "513800": {"name":"南方顶峰TOPIXETF（QDII）","kind":"etf","index":"topix","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=513800"},
+  "539003": {"name":"建信富时100指数（QDII）A人民币","kind":"otc","index":"ftse-100","currency":"CNY","reference_url":"https://static.cninfo.com.cn/finalpage/2021-05-14/1209973495.PDF"},
+  "159561": {"name":"嘉实德国DAXETF（QDII）","kind":"etf","index":"dax","exchange":"SZSE","currency":"CNY","reference_url":"https://www.jsfund.cn/main/fund/159561/fundRecord.shtml"},
+  "513080": {"name":"华安法国CAC40ETF（QDII）","kind":"etf","index":"cac-40","exchange":"SSE","currency":"CNY","reference_url":"https://wap.huaan.com.cn/funds/513080/index.shtml"},
+  "159361": {"name":"易方达中证A500ETF","kind":"etf","index":"csi-a500","exchange":"SZSE","currency":"CNY","reference_url":"https://www.cninfo.com.cn/new/disclosure/stock?orgId=jjjl0000041&stockCode=159361"},
+  "513500": {"name":"博时标普500ETF","kind":"etf","index":"sp-500","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/513500_20260331_LQSH.pdf"},
+  "017641": {"name":"摩根标普500指数（QDII）人民币A","kind":"otc","index":"sp-500","currency":"CNY","reference_url":"https://www.cifm.com/fund/017641/index.html"},
+  "513030": {"name":"华安德国（DAX）ETF","kind":"etf","index":"dax","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/assortment/fund/list/etfinfo/basic/index.shtml?FUNDID=513030"},
+  "021539": {"name":"华安法国CAC40ETF发起式联接（QDII）A","kind":"otc","index":"cac-40","currency":"CNY","reference_url":"https://www.huaan.com.cn/upload2010/2026/03/31/012002092_e09ba2f4-493a-3135-8234-4428db38e0a4.pdf"},
+  "511010": {"name":"国泰上证5年期国债ETF","kind":"etf","index":"sse-5y-treasury","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-01-21/510230_20260121_JEBG.pdf"},
+  "511160": {"name":"西藏东财中证1-3年国债ETF","kind":"etf","index":"csi-1-3y-treasury","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/disclosure/fund/announcement/c/new/2026-03-31/511160_20260331_Z59L.pdf"},
+  "159650": {"name":"博时中债0-3年国开行ETF","kind":"etf","index":"cdb-0-3y","exchange":"SZSE","currency":"CNY","reference_url":"https://static.cninfo.com.cn/finalpage/2026-03-31/1225056308.PDF"},
+  "159612": {"name":"国泰标普500ETF","kind":"etf","index":"sp-500","exchange":"SZSE","currency":"CNY","reference_url":"https://static.cninfo.com.cn/finalpage/2026-09-21/1225572043.PDF"},
+  "159655": {"name":"华夏标普500ETF（QDII）","kind":"etf","index":"sp-500","exchange":"SZSE","currency":"CNY","reference_url":"https://qdiilens.com/v1/funds/159655"},
+  "513100": {"name":"国泰纳斯达克100ETF","kind":"etf","index":"nasdaq-100","exchange":"SSE","currency":"CNY","reference_url":"https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-09-30/513100_20250930_RDJR.pdf"},
+  "159941": {"name":"广发纳斯达克100ETF","kind":"etf","index":"nasdaq-100","exchange":"SZSE","currency":"CNY","reference_url":"https://qdiilens.com/v1/funds/159941"},
+  "159696": {"name":"易方达纳斯达克100ETF（QDII）","kind":"etf","index":"nasdaq-100","exchange":"SZSE","currency":"CNY","reference_url":"https://qdiilens.com/v1/funds/159696"}
+}
