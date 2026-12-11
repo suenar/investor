@@ -36,7 +36,7 @@ class Client:
     def __init__(self, store, config):
         self.store, self.config = store, config["collection"]
         self.http = httpx.Client(timeout=self.config["timeout_seconds"], follow_redirects=True,
-                                 headers={"User-Agent": "PortfolioTrace/0.1 personal research"})
+                                 headers={"User-Agent": "Investor/0.1 personal research"})
         self.last_request = 0.0
 
     def close(self):

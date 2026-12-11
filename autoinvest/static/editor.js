@@ -348,7 +348,7 @@ const originalRender=render;render=function(){
   const running=report.runs.some(r=>r.status==='running');$('refresh').disabled=running;$('refresh').textContent=running?'正在采集…':'采集最新数据';
   const c=report.policy.collection,minutes=c.market_poll_seconds/60;
   $('collection-info').textContent=`交易时段${minutes===60?'每小时':`每${minutes}分钟`}自动采集${minutes===60?'（09:30、10:30、11:30 / 13:00、14:00、15:00）':''}；每日 ${c.daily_times.join('、')} 补充收盘行情与净值。页面每分钟读取本地数据库，不额外向行情源请求。`;
-  $('version-label').textContent='PortfolioTrace '+report.app_version;
+  $('version-label').textContent='Investor '+report.app_version;
 };
 $('refresh').onclick=async()=>{if(!serviceReady)return;const b=$('refresh');b.disabled=true;try{const r=await fetch('/api/refresh',{method:'POST',headers:writeHeaders()});if(!r.ok)throw Error((await r.json()).detail||'采集未启动');const result=await r.json();message(result.status==='running'?'后台已经在采集，无需重复启动。':'采集已启动，已有行情仍可查看。');await load();}catch(e){message(e.message,true);b.disabled=!serviceReady;}};
 load();timer=setInterval(()=>{if(document.visibilityState==='visible')load();},60000);

@@ -13,7 +13,7 @@ from .account import effective_config
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="PortfolioTrace 本地投资研究（不下单）")
+    parser = argparse.ArgumentParser(description="Investor 本地投资研究（不下单）")
     parser.add_argument("--config")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("validate")

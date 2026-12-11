@@ -15,7 +15,7 @@ function serviceWarning(text,clear=false){
   $('service-warning-text').textContent=text;$('service-warning').hidden=false;
   if(clear){report=null;$('tabs').replaceChildren();$('table').replaceChildren();$('section-content').classList.remove('settings-layout');$('row-count').textContent='';$('section-title').textContent='等待后台更新';$('section-note').textContent='版本匹配后将自动重新读取。';['asset-panel','chart-panel','plan-panel','allocation-overview'].forEach(id=>$(id).hidden=true);['total','spendable-cash','targets'].forEach(id=>$(id).textContent='—');$('baseline').textContent='—';$('plan-caption').textContent='等待后台更新';$('collection-info').textContent='等待新版本后台';$('asof').textContent='当前页面与后台版本不一致。';$('message').textContent='';}
 }
-function checkVersion(payload){if(!compatible(payload)){serviceWarning('页面与后台版本不一致。请关闭仍在运行的旧 PortfolioTrace 服务（Ctrl+C），重新双击 StartPortfolioTrace.command，然后重新加载本页。你的账户和行情数据不会丢失。',true);return false;}return true;}
+function checkVersion(payload){if(!compatible(payload)){serviceWarning('页面与后台版本不一致。请关闭仍在运行的旧 Investor 服务（Ctrl+C），重新双击 StartInvestor.command，然后重新加载本页。你的账户和行情数据不会丢失。',true);return false;}return true;}
 function format(v,type){if(v==null||v==='')return '—';if(type==='percent')return (v*100).toFixed(2)+'%';if(type==='money')return amount(v);if(type==='price')return Number(v).toFixed(4);if(type==='number')return Number(v).toLocaleString('zh-CN',{maximumFractionDigits:4});return String(v);}
 function table(){
   if(!report)return;
@@ -60,10 +60,10 @@ async function load(){
     if(!Array.isArray(value.sections)||!value.policy?.collection||!value.baseline||!value.monthly_plan)throw Error('报表结构不完整');
     report=value;serviceReady=true;$('service-warning').hidden=true;actionIds.forEach(id=>$(id).disabled=false);
     render();
-    if(value.restart_required)serviceWarning('检测到 PortfolioTrace 已更新，但当前后台仍在运行旧版本。请关闭原启动窗口中的服务（Ctrl+C），重新双击 StartPortfolioTrace.command，再重新加载页面。当前只显示旧版本报表。');
-  }catch(e){if(seq===requestSequence)serviceWarning('暂时无法读取后台数据。请检查 PortfolioTrace 启动窗口，重新加载页面。已保存的数据不会丢失。');}
+    if(value.restart_required)serviceWarning('检测到 Investor 已更新，但当前后台仍在运行旧版本。请关闭原启动窗口中的服务（Ctrl+C），重新双击 StartInvestor.command，再重新加载页面。当前只显示旧版本报表。');
+  }catch(e){if(seq===requestSequence)serviceWarning('暂时无法读取后台数据。请检查 Investor 启动窗口，重新加载页面。已保存的数据不会丢失。');}
 }
 $('filter').addEventListener('input',()=>table());$('chart-code').addEventListener('change',()=>{if(!report)return;const rows=report.sections.find(s=>s.name==='趋势图').rows.filter(r=>r.code===$('chart-code').value);if(!rows.some(r=>r[$('chart-metric').value]!=null))$('chart-metric').value=rows.some(r=>r.nav_index!=null)?'nav_index':'price_index';table();});$('chart-metric').addEventListener('change',()=>{if(report)chart();});
 $('refresh').onclick=async()=>{const b=$('refresh');b.disabled=true;try{const r=await fetch('/api/refresh',{method:'POST',headers:{'X-AutoInvest-Request':'1'}});if(!r.ok)throw Error((await r.json()).detail||'采集未启动');message('采集已启动。已有数据仍可查看，完成后会更新采集状态。');await load();}catch(e){message(e.message,true);}finally{b.disabled=false;}};
-$('export').onclick=async()=>{if(!report)return;const b=$('export');b.disabled=true;const label=b.textContent;b.textContent='正在生成…';try{const r=await fetch('/api/export.xlsx?report_id='+encodeURIComponent(report.report_id));if(!r.ok)throw Error((await r.json()).detail||'导出失败');const blob=await r.blob(),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='PortfolioTrace-研究快照-'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('已导出当前页面快照，原Excel未修改。');}catch(e){message(e.message,true);}finally{b.disabled=false;b.textContent=label;}};
+$('export').onclick=async()=>{if(!report)return;const b=$('export');b.disabled=true;const label=b.textContent;b.textContent='正在生成…';try{const r=await fetch('/api/export.xlsx?report_id='+encodeURIComponent(report.report_id));if(!r.ok)throw Error((await r.json()).detail||'导出失败');const blob=await r.blob(),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='Investor-研究快照-'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('已导出当前页面快照，原Excel未修改。');}catch(e){message(e.message,true);}finally{b.disabled=false;b.textContent=label;}};
 $('reload-page').onclick=()=>location.reload();

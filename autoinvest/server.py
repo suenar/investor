@@ -61,7 +61,7 @@ def create_app(store=None, config=None, scheduler=True):
             if jobs:
                 await asyncio.gather(*jobs, return_exceptions=True)
 
-    app = FastAPI(title="PortfolioTrace", version=__version__, lifespan=lifespan)
+    app = FastAPI(title="Investor", version=__version__, lifespan=lifespan)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
     @app.middleware('http')
     async def disable_stale_cache(request,call_next):
@@ -206,6 +206,6 @@ def create_app(store=None, config=None, scheduler=True):
             except RuntimeError as exc:
                 raise HTTPException(503, str(exc))
         return Response(body, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                        headers={"Content-Disposition": 'attachment; filename="PortfolioTrace-research.xlsx"'})
+                        headers={"Content-Disposition": 'attachment; filename="Investor-research.xlsx"'})
 
     return app
